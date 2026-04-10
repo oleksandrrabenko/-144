@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Пасажирські перевезення: Тетіївщина — Київ</title>
+    <style>
+        :root {
+            --primary: #0056b3;
+            --accent: #28a745;
+            --light: #f8f9fa;
+            --dark: #343a40;
+        }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; line-height: 1.6; background: #f4f4f4; color: var(--dark); }
+        
+        /* Шапка */
+        header { background: var(--primary); color: white; padding: 20px; text-align: center; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .days { background: #ffc107; color: #000; padding: 5px 15px; border-radius: 20px; font-weight: bold; display: inline-block; margin-top: 10px; }
+
+        /* Секція з фото */
+        .bus-hero { 
+            width: 100%; 
+            max-width: 1000px; 
+            margin: 20px auto; 
+            border-radius: 15px; 
+            overflow: hidden; 
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+        }
+        .bus-hero img { width: 100%; height: auto; display: block; }
+
+        /* Розклад */
+        .container { max-width: 900px; margin: 0 auto; padding: 20px; }
+        .schedule-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+        .route-card { background: white; padding: 20px; border-radius: 12px; border-left: 5px solid var(--primary); box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        .route-card h3 { margin-top: 0; color: var(--primary); border-bottom: 1px solid #eee; padding-bottom: 10px; }
+        .time-row { display: flex; justify-content: space-between; padding: 5px 0; border-bottom: 1px dashed #eee; }
+        .time { font-weight: bold; color: #000; }
+        .via { font-size: 0.9em; color: #666; font-style: italic; }
+
+        /* Контакти */
+        .contacts { background: var(--dark); color: white; padding: 30px 20px; text-align: center; margin-top: 40px; }
+        .phone-box { margin: 20px 0; }
+        .btn-call { 
+            display: inline-block; 
+            background: var(--accent); 
+            color: white; 
+            padding: 15px 25px; 
+            text-decoration: none; 
+            border-radius: 50px; 
+            font-weight: bold; 
+            margin: 10px;
+            transition: 0.3s;
+        }
+        .btn-call:hover { background: #218838; transform: scale(1.05); }
+
+        @media (max-width: 600px) {
+            .booking-form { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Пасажирські перевезення</h1>
+    <div class="days">Понеділок — Субота</div>
+    <p>Регулярні рейси до Києва та назад</p>
+</header>
+
+<div class="container">
+    <div class="bus-hero">
+        <img src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=1000&q=80" alt="Наш автобус">
+    </div>
+
+    <h2 style="text-align: center;">Графік роботи маршрутів</h2>
+
+    <div class="schedule-grid">
+        <div class="route-card">
+            <h3>Хмелівка — Київ</h3>
+            <div class="time-row"><span>через П'ятигори</span> <span class="time">5:00</span></div>
+            <div class="time-row"><span>через П'ятигори</span> <span class="time">13:00</span></div>
+        </div>
+
+        <div class="route-card">
+            <h3>П'ятигори — Київ</h3>
+            <div class="time-row"><span>Прямий рейс</span> <span class="time">6:00</span></div>
+            <div class="time-row"><span>Прямий рейс</span> <span class="time">13:50</span></div>
+        </div>
+
+        <div class="route-card">
+            <h3>Денихівка — Київ</h3>
+            <div class="time-row"><span class="via">через П'ятигори</span> <span class="time">5:20</span></div>
+            <div class="time-row"><span class="via">через Кашперівку</span> <span class="time">5:45</span></div>
+            <div class="time-row"><span class="via">через Кашперівку</span> <span class="time">11:20</span></div>
+            <div class="time-row"><span class="via">через П'ятигори</span> <span class="time">13:20</span></div>
+        </div>
+
+        <div class="route-card">
+            <h3>Тетіїв — Київ</h3>
+            <p style="font-size: 0.8em; color: gray;">через Кашперівку</p>
+            <div class="time-row"><span>Ранковий</span> <span class="time">6:30</span></div>
+            <div class="time-row"><span>Денний</span> <span class="time">12:00</span></div>
+            <div class="time-row"><span>Вечірній</span> <span class="time">17:20</span></div>
+        </div>
+
+        <div class="route-card" style="border-left-color: #f39c12;">
+            <h3>З Києва (назад)</h3>
+            <div class="time-row"><span class="via">через П'ятигори</span> <span class="time">9:00</span></div>
+            <div class="time-row"><span class="via">через Кашперівку</span> <span class="time">11:50</span></div>
+            <div class="time-row"><span class="via">через П'ятигори</span> <span class="time">15:10</span></div>
+            <div class="time-row"><span class="via">через Кашперівку</span> <span class="time">15:55</span></div>
+            <div class="time-row"><span class="via">через Кашперівку</span> <span class="time">18:15</span></div>
+        </div>
+    </div>
+</div>
+
+<section class="contacts">
+    <h2>Бронювання місць за телефоном:</h2>
+    <div class="phone-box">
+        <a href="tel:0994310432" class="btn-call">📞 099 431 04 32 — Богдан Вікторович</a>
+        <br>
+        <a href="tel:0991345093" class="btn-call">📞 099 134 50 93 — Віктор Іванович</a>
+    </div>
+    <p>Телефонуйте заздалегідь для підтвердження наявності місць!</p>
+</section>
+
+</body>
+</html>
